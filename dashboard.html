@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Jewellery</h2>
+  <ul>
+  <li onclick="showSection('dashboard')">Dashboard</li>
+  <li onclick="showSection('products')">Products</li>
+  <li onclick="showSection('invoice')">Invoice</li>
+  <li onclick="showSection('settings')">Change Password</li>
+  <li onclick="logout()">Logout</li>
+</ul>
+</div>
+
+<div class="main">
+ <div id="dashboard">
+  <h1>Dashboard</h1>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Total Products</h3>
+      <p id="totalProducts">0</p>
+    </div>
+
+    <div class="card">
+  <h3>Total Stock</h3>
+  <p id="totalStock">0</p>
+</div>
+
+    <div class="card">
+      <h3>Total Orders</h3>
+      <p id="ordersDisplay">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Revenue</h3>
+      <p id="revenueDisplay">₹0</p>
+    </div>
+  </div>
+
+  <div id="billingHistory">
+  <h2>Billing Records</h2>
+  <ul id="billList"></ul>
+</div>
+
+  <br><br>
+
+  <!-- CHART -->
+  <canvas id="productChart" height="100"></canvas>
+</div>
+
+  <div id="products" style="display:none;">
+  <h1>Products</h1>
+
+  <h3>Search Products</h3>
+
+  <input type="text" id="search" placeholder="Search product...">
+
+<button onclick="searchProduct()">Search</button>
+<button onclick="displayProducts()">Reset</button>
+
+<br><br>
+
+<h3>Add Product</h3>
+
+<input type="text" id="productName" placeholder="Product Name">
+<input type="number" id="productPrice" placeholder="Price">
+
+<input type="file" id="productImage" accept="image/*">
+<input type="number" id="productQty" placeholder="Quantity (Stock)">
+
+<button onclick="addProduct()">Add Product</button>
+
+  <ul id="productList"></ul>
+</div>
+<div id="invoice" style="display:none;">
+  <h1>Create Invoice</h1>
+
+  <input type="text" id="customerName" placeholder="Customer Name">
+
+  <!-- PRODUCT SELECT -->
+  <select id="productSelect" onchange="fillProductDetails()">
+    <option value="">Select Product</option>
+  </select>
+
+  <input type="number" id="productPrice" placeholder="Price" readonly>
+  <input type="number" id="quantity" placeholder="Quantity">
+
+  <button onclick="addToInvoice()">Add Item</button>
+  <button onclick="clearInvoice()">Clear Invoice</button>
+
+  <h3>Invoice Items</h3>
+  <ul id="invoiceList"></ul>
+
+  <h3>Total: ₹<span id="subtotal">0</span></h3>
+  <h3>GST (18%): ₹<span id="gst">0</span></h3>
+  <h2>Grand Total: ₹<span id="grandTotal">0</span></h2>
+
+  <button onclick="generateInvoice()">Download Invoice</button>
+</div>
+
+  <div id="settings" style="display:none;">
+  <h1>Change Password</h1>
+
+  <input type="password" id="oldPass" placeholder="Old Password">
+  <input type="password" id="newPass" placeholder="New Password">
+  <input type="password" id="confirmPass" placeholder="Confirm Password">
+
+  <button onclick="changePassword()">Update Password</button>
+
+  <p id="passMessage"></p>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

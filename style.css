@@ -1,0 +1,117 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f0f;
+  color: #fff;
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: #111;
+  height: 100vh;
+  padding: 20px;
+  border-right: 1px solid #333;
+}
+
+.sidebar h2 {
+  color: gold;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 12px;
+  margin: 10px 0;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.sidebar li:hover {
+  background: gold;
+  color: black;
+}
+
+/* MAIN AREA */
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+/* CARDS */
+.cards {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 12px;
+  flex: 1;
+  border: 1px solid #333;
+}
+
+.card h3 {
+  color: gold;
+}
+
+/* INPUTS */
+input {
+  padding: 10px;
+  margin: 10px 5px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+/* BUTTON */
+button {
+  padding: 10px 15px;
+  background: gold;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #e6c200;
+}
+
+/* LIST */
+ul#productList {
+  margin-top: 20px;
+}
+
+ul#productList li {
+  background: #1a1a1a;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+#productList img {
+  display: block;
+  margin-bottom: 8px;
+  border: 2px solid gold;
+}
+
+#search, #minPrice, #maxPrice {
+  margin: 5px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+canvas {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 10px;
+}
